@@ -80,11 +80,13 @@ jobs:
         operating_system: [ubuntu-latest]
         postgres: ['10', '11', '12', '13', '14', '15']
         php_versions: ['8.3']
+        laravel: ['11.0', '12.0']
         include:
           - operating_system: ubuntu-latest
             postgres: '16'
             php_versions: '8.4'
-            experimental: true
+            laravel: '12.0'
+            experimental: false
     runs-on: '${{ matrix.operating_system }}'
     services:
       postgres:
@@ -97,7 +99,7 @@ jobs:
           - 5432:5432
         # needed because the postgres container does not provide a healthcheck
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
-    name: 'Test / PHP ${{ matrix.php_versions }} / Postgres ${{ matrix.postgres }}'
+    name: 'Test / PHP ${{ matrix.php_versions }} / Laravel ${{ matrix.laravel }} / Postgres ${{ matrix.postgres }}'
     needs:
       - lint
     steps:
@@ -132,7 +134,7 @@ jobs:
           tools: 'phpunit'
       - name: 'Install PHP dependencies with Composer'
         continue-on-error: ${{ matrix.experimental }}
-        run: COMPOSER_MEMORY_LIMIT=-1 composer install --prefer-dist --no-progress --no-suggest --optimize-autoloader
+        run: COMPOSER_MEMORY_LIMIT=-1 composer update --with="laravel/framework:^${{ matrix.laravel }}" --prefer-dist --no-progress --optimize-autoloader
         working-directory: './'
       - name: 'Run Unit Tests with PHPUnit'
         continue-on-error: ${{ matrix.experimental }}
@@ -153,7 +155,7 @@ jobs:
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COVERALLS_PARALLEL: true
-          COVERALLS_FLAG_NAME: php-${{ matrix.php_versions }}-postgres-${{ matrix.postgres }}
+          COVERALLS_FLAG_NAME: php-${{ matrix.php_versions }}-laravel-${{ matrix.laravel }}-postgres-${{ matrix.postgres }}
         run: |
           ./vendor/bin/php-coveralls \
             --coverage_clover=build/logs/clover.xml \
