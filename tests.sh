@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-psql postgres -U postgres -tc "SELECT 1 FROM pg_database WHERE datname = 'testing'" | grep -q 1 || psql postgres -U postgres -c "CREATE DATABASE testing"
-sed -e "s/\${USERNAME}/postgres/" \
+psql postgres -U testing -tc "SELECT 1 FROM pg_database WHERE datname = 'github'" | grep -q 1 || psql testing -U testing -c "CREATE DATABASE github"
+sed -e "s/\${USERNAME}/testing/" \
     -e "s/\${PASSWORD}//" \
-    -e "s/\${DATABASE}/testing/" \
+    -e "s/\${DATABASE}/github/" \
     -e "s/\${HOST}/127.0.0.1/" \
     phpunit.xml.dist > phpunit.xml
 COMPOSER_MEMORY_LIMIT=-1 composer update

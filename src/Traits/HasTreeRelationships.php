@@ -28,7 +28,6 @@ trait HasTreeRelationships
         return $this->belongsToTree(BelongsToAncestorsTree::class, $related, $throwRelation, $foreignKey, $ownerKey);
     }
 
-
     final protected function belongsToDescendantsTree(
         string $related,
         string $throwRelation,

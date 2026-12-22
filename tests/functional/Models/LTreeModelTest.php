@@ -16,7 +16,7 @@ class LTreeModelTest extends LTreeBaseTestCase
     #[DataProvider('provideLevels')]
     public function getLtreeLevel(string $path, int $level): void
     {
-        $this->assertSame($level, $this ->findNodeByPath($path) ->getLtreeLevel());
+        $this->assertSame($level, $this->findNodeByPath($path)->getLtreeLevel());
     }
 
     public static function provideLevels(): Generator
