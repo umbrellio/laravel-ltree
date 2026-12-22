@@ -14,7 +14,7 @@ class LTreeBuilder
     private $idField;
     private $parentIdField;
     private $nodes = [];
-    private $root = null;
+    private $root;
 
     public function __construct(string $pathField, string $idField, string $parentIdField)
     {

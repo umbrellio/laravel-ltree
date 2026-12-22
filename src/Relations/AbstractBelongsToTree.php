@@ -105,7 +105,6 @@ abstract class AbstractBelongsToTree extends Relation
             : $this->related->newCollection();
     }
 
-
     /**
      * Initialize the relation on a set of models.
      *

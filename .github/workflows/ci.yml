@@ -33,6 +33,9 @@ jobs:
           - operating_system: 'ubuntu-latest'
             php_versions: '8.4'
             experimental: true
+          - operating_system: 'ubuntu-latest'
+            php_versions: '8.5'
+            experimental: true
       fail-fast: false
     env:
       PHP_CS_FIXER_FUTURE_MODE: '0'
@@ -48,7 +51,7 @@ jobs:
           extensions: '${{ env.php_extensions }}'
           key: '${{ env.key }}'
       - name: 'Cache extensions'
-        uses: actions/cache@v1
+        uses: actions/cache@v4
         with:
           path: '${{ steps.cache-env.outputs.dir }}'
           key: '${{ steps.cache-env.outputs.key }}'
@@ -80,12 +83,17 @@ jobs:
         operating_system: [ubuntu-latest]
         postgres: ['10', '11', '12', '13', '14', '15']
         php_versions: ['8.3']
-        laravel: ['11.0', '12.0']
+        laravel: ['12.0']
         include:
           - operating_system: ubuntu-latest
             postgres: '16'
             php_versions: '8.4'
             laravel: '12.0'
+            experimental: false
+          - operating_system: ubuntu-latest
+            postgres: '16'
+            php_versions: '8.5'
+            laravel: '13.0'
             experimental: false
     runs-on: '${{ matrix.operating_system }}'
     services:
@@ -119,7 +127,7 @@ jobs:
           extensions: ${{ env.php_extensions }}
           key: '${{ env.key }}'
       - name: 'Cache extensions'
-        uses: actions/cache@v1
+        uses: actions/cache@v4
         with:
           path: '${{ steps.cache-env.outputs.dir }}'
           key: '${{ steps.cache-env.outputs.key }}'
