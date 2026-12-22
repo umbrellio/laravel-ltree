@@ -153,7 +153,7 @@ class LTreeNode extends AbstractPresenter
         return function ($a, $b) use ($options) {
             foreach ($options as $property => $sort) {
                 if (!in_array(strtolower($sort), ['asc', 'desc'], true)) {
-                    throw new InvalidArgumentException("Order '${sort}'' must be asc or desc");
+                    throw new InvalidArgumentException("Order '{$sort}'' must be asc or desc");
                 }
                 $order = strtolower($sort) === 'desc' ? -1 : 1;
                 $result = $a->{$property} <=> $b->{$property};
