@@ -10,6 +10,6 @@ class LTreeUndefinedNodeException extends LogicException
 {
     public function __construct($id)
     {
-        parent::__construct("There is no node with id '${id}'");
+        parent::__construct("There is no node with id '{$id}'");
     }
 }

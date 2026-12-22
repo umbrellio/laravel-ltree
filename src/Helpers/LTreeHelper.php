@@ -45,7 +45,7 @@ class LTreeHelper
         $newPath = $to ? $to->getLtreePath(LTreeModelInterface::AS_STRING) : '';
         $expressions = static::wrapExpressions($columns);
         $expressions[] = "
-            \"${pathName}\" = (text2ltree('${newPath}') || subpath(\"${pathName}\", (nlevel(text2ltree('${oldPath}')) - 1)))
+            \"{$pathName}\" = (text2ltree('{$newPath}') || subpath(\"{$pathName}\", (nlevel(text2ltree('{$oldPath}')) - 1)))
         ";
 
         DB::statement(sprintf(

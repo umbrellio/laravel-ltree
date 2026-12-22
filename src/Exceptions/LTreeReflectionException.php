@@ -10,6 +10,6 @@ class LTreeReflectionException extends LogicException
 {
     public function __construct($id)
     {
-        parent::__construct("Node '${id}' can`t be parent for itself");
+        parent::__construct("Node '{$id}' can`t be parent for itself");
     }
 }
